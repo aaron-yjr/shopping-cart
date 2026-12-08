@@ -8,7 +8,7 @@ import { useTitle } from "../lib/useTitle";
 
 const FEATURED_IDS = [22, 6, 16, 9];
 const featured = FEATURED_IDS.map((id) => products.find((p) => p.id === id));
-const spotlight = products.find((p) => p.id === 16);
+const spotlight = products.find((p) => p.id === 23);
 
 const PROMISES = [
   { title: "Free alterations", text: "Hems and sleeves adjusted to fit, on every piece." },
@@ -44,10 +44,10 @@ export function Homepage() {
         <div className={styles.heroMedia}>
           <img
             className={`${styles.heroImgA} rise`}
-            src="/img/homepage/homepage-w.webp"
-            alt="Woman in a mint double-breasted blazer"
-            width="500"
-            height="750"
+            src={imageSrc(spotlight)}
+            alt={`Woman wearing the ${spotlight.name}`}
+            width="563"
+            height="845"
           />
           <img
             className={`${styles.heroImgB} rise`}
@@ -57,11 +57,13 @@ export function Homepage() {
             height="750"
           />
           <Link to={`/product/${spotlight.id}`} className={`${styles.spotlight} rise`}>
-            <img src={imageSrc(spotlight)} alt="" width="563" height="845" />
-            <span>
-              <span className={styles.spotlightLabel}>Most loved</span>
+            <span className={styles.spotlightText}>
+              <span className={styles.spotlightLabel}>Get this look</span>
               <span className={styles.spotlightName}>{spotlight.name}</span>
               <span className={styles.spotlightPrice}>{formatPrice(spotlight.price)}</span>
+            </span>
+            <span className={styles.spotlightArrow}>
+              <ArrowIcon />
             </span>
           </Link>
         </div>

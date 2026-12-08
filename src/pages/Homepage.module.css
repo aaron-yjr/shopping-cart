@@ -67,7 +67,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 10px 18px 10px 10px;
+  padding: 12px 12px 12px 18px;
   border-radius: var(--radius);
   background: color-mix(in srgb, var(--surface) 94%, transparent);
   backdrop-filter: blur(10px);
@@ -80,14 +80,28 @@
   transform: translateY(-3px);
 }
 
-.spotlight img {
-  width: 52px;
-  height: 64px;
-  object-fit: cover;
-  border-radius: 8px;
+.spotlightArrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  transition: transform 0.2s var(--ease);
 }
 
-.spotlight > span {
+.spotlightArrow svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.spotlight:hover .spotlightArrow {
+  transform: translateX(3px);
+}
+
+.spotlightText {
   display: flex;
   flex-direction: column;
 }
