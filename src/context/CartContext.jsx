@@ -1,79 +1,72 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useEffect, useMemo, useState } from "react";
+import PropTypes from "prop-types";
 
-export const CartContext = createContext();
+export const CartContext = createContext(null);
 
-export const CartProvider = ({ children }) => {
-  const [cartItems, setCartItems] = useState(() => {
-    const savedCart = localStorage.getItem("cart");
-    return savedCart ? JSON.parse(savedCart) : [];
-  });
+const STORAGE_KEY = "cart";
+
+function loadCart() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? JSON.parse(saved) : [];
+  } catch {
+    return [];
+  }
+}
+
+const sameLine = (item, productId, size) => item.product.id === productId && item.size === size;
+
+export function CartProvider({ children }) {
+  const [cartItems, setCartItems] = useState(loadCart);
 
   useEffect(() => {
-    localStorage.setItem("cart", JSON.stringify(cartItems));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cartItems));
   }, [cartItems]);
 
-  const addItemToCart = (product, size) => {
-    const existingProduct = cartItems.find(
-      (item) => item.product.id === product.id && item.size === size
-    );
-
-    if (existingProduct) {
+  const value = useMemo(() => {
+    const addItemToCart = (product, size) =>
       setCartItems((prev) =>
-        prev.map((item) =>
-          item.product.id === product.id && item.size === size
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        )
+        prev.some((item) => sameLine(item, product.id, size))
+          ? prev.map((item) => (sameLine(item, product.id, size) ? { ...item, quantity: item.quantity + 1 } : item))
+          : [...prev, { product, size, quantity: 1 }],
       );
-    } else {
-      setCartItems((prev) => [...prev, { product, size, quantity: 1 }]);
-    }
-    console.log(cartItems);
-  };
 
-  const removeItemFromCart = (productId, size) => {
-    const newCartItems = cartItems.filter(
-      (item) => !(item.product.id === productId && item.size === size)
-    );
-    setCartItems(newCartItems);
-  };
+    const removeItemFromCart = (productId, size) =>
+      setCartItems((prev) => prev.filter((item) => !sameLine(item, productId, size)));
 
-  const increaseQuantity = (productId, size) => {
-    setCartItems((prev) =>
-      prev.map((item) =>
-        item.product.id === productId && item.size === size
-          ? { ...item, quantity: item.quantity + 1 }
-          : item
-      )
-    );
-  };
+    const increaseQuantity = (productId, size) =>
+      setCartItems((prev) =>
+        prev.map((item) => (sameLine(item, productId, size) ? { ...item, quantity: item.quantity + 1 } : item)),
+      );
 
-  const decreaseQuantity = (productId, size) => {
-    setCartItems((prev) =>
-      prev.reduce((acc, item) => {
-        if (item.product.id === productId && item.size === size) {
-          if (item.quantity > 1) {
-            acc.push({ ...item, quantity: item.quantity - 1 });
-          }
-        } else {
-          acc.push(item);
-        }
-        return acc;
-      }, [])
-    );
-  };
+    const decreaseQuantity = (productId, size) =>
+      setCartItems((prev) =>
+        prev.flatMap((item) => {
+          if (!sameLine(item, productId, size)) return [item];
+          return item.quantity > 1 ? [{ ...item, quantity: item.quantity - 1 }] : [];
+        }),
+      );
 
-  return (
-    <CartContext.Provider
-      value={{
-        cartItems,
-        addItemToCart,
-        removeItemFromCart,
-        increaseQuantity,
-        decreaseQuantity,
-      }}
-    >
-      {children}
-    </CartContext.Provider>
-  );
+    const clearCart = () => setCartItems([]);
+
+    const itemCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+    const subtotal = cartItems.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+
+    return {
+      cartItems,
+      itemCount,
+      subtotal,
+      addItemToCart,
+      removeItemFromCart,
+      increaseQuantity,
+      decreaseQuantity,
+      clearCart,
+    };
+  }, [cartItems]);
+
+  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+}
+
+CartProvider.propTypes = {
+  children: PropTypes.node.isRequired,
 };

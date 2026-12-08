@@ -1,46 +1,34 @@
-# Project: Suit Savvy
+# Suit Savvy
 
-**Live version of the site can be found [here](https://shopping-cart-flax-beta.vercel.app/).**
+A demo storefront for suits and blazers, built with React. Browse by collection, pick a size, and manage a cart that persists between visits. No real orders are taken.
 
-**Suit Savvy** is a mock-up e-commerce website designed to showcase and sell stylish suits for various occasions. Whether you're looking for something for a wedding, business meeting, or a night out, Suit Savvy has got you covered!
+![Suit Savvy home page](docs/home.webp)
 
 ## Features
 
-- **Customer Showcase**: View images of satisfied customers wearing our suits, offering real-life style inspiration.
-- **Product Showcase**: Browse a wide range of suits, including detailed descriptions and pricing.
-- **Shopping Cart**: Add items to your cart and easily update quantities during checkout. The cart syncs seamlessly with a context provider for real-time updates.
-- **Easy Navigation**: Find your way around with clear categories for Men's and Women's suits.
+- **Collections**: women's and men's pages with sorting by price.
+- **Product pages**: size selection that is required before adding to the cart, an inline confirmation, and related pieces.
+- **Cart**: quantity steppers, line totals and an order summary, kept in `localStorage` through a React context.
+- **Routing**: client-side routes for every page, with a not-found page for unknown products.
 
-## Built With
+| Products | Product | Cart |
+| --- | --- | --- |
+| ![Women's collection](docs/products.webp) | ![Product page](docs/product.webp) | ![Cart](docs/cart.webp) |
 
-- Vite
+## Built with
+
+- React 18
 - React Router
+- Vite
+- CSS Modules
 
-## Display
+## Getting started
 
-### Homepage
-![s1](https://github.com/user-attachments/assets/72e91287-669d-499e-be27-f65041be2013)
-### Product page
-![S2](https://github.com/user-attachments/assets/9fcd2ea8-cd53-4213-bff3-d44374a15907)
-### Cart
-![s3](https://github.com/user-attachments/assets/afd98dbe-98ae-4263-9cb6-afeb6a246eac)
-
-## Getting Started
-
-To set up and run this project locally, follow these steps:
-
-1. **Clone this project**:
-   ```bash
-   git clone https://github.com/yourusername/suit-savvy.git
-
-2. **Install the required dependencies**:
-   ```bash
-   npm install
-
-3. **Run the live demo**:
-   ```bash
-   npm run dev
+```bash
+npm install
+npm run dev
+```
 
 ## Credits
 
-All photos of the products are taken from ZARA's official website store.
+Product photos are from ZARA's online store and are used for demonstration only.

@@ -1,64 +1,118 @@
+import { Link } from "react-router-dom";
 import styles from "./Homepage.module.css";
+import { products } from "../data/Products";
+import { ProductCard } from "../components/ProductCard";
+import { ArrowIcon } from "../components/Icons";
+import { formatPrice, imageSrc } from "../lib/format";
+import { useTitle } from "../lib/useTitle";
+
+const FEATURED_IDS = [22, 6, 16, 9];
+const featured = FEATURED_IDS.map((id) => products.find((p) => p.id === id));
+const spotlight = products.find((p) => p.id === 16);
+
+const PROMISES = [
+  { title: "Free alterations", text: "Hems and sleeves adjusted to fit, on every piece." },
+  { title: "Sizes S to XL", text: "Every cut comes in four sizes, for women and men." },
+  { title: "30-day returns", text: "Changed your mind? Send it back within a month." },
+];
 
 export function Homepage() {
+  useTitle(null);
+
   return (
-    <div className={styles.homepage}>
-      <section className={styles.hero}>
-        <h1 className={styles.heroTitle}>Welcome to Suit Savvy</h1>
-        <p className={styles.heroDescription}>
-          Discover the finest collection of suits tailored to your unique style.
-        </p>
-      </section>
+    <>
+      <section className={`page ${styles.hero}`}>
+        <div className={`${styles.heroText} rise`}>
+          <p className="eyebrow">The autumn edit · {products.length} pieces</p>
+          <h1 className={styles.heroTitle}>
+            Tailoring that <em>moves</em> with you.
+          </h1>
+          <p className={styles.heroLede}>
+            Suits and blazers cut for real days, from the first meeting to the last dinner. Considered fabrics, clean
+            lines, nothing you don&rsquo;t need.
+          </p>
+          <div className={styles.heroActions}>
+            <Link to="/women" className="btn">
+              Shop women
+            </Link>
+            <Link to="/men" className="btn btn-ghost">
+              Shop men
+            </Link>
+          </div>
+        </div>
 
-      <section className={styles.customerShowcase}>
-        <h2 className={styles.sectionTitle}>Customer Showcase</h2>
-        <div className={styles.showcaseGrid}>
+        <div className={styles.heroMedia}>
           <img
-            src="./img/homepage/beckham-suit.webp"
-            alt="Customer 1"
-            className={styles.showcaseImage}
+            className={`${styles.heroImgA} rise`}
+            src="/img/homepage/homepage-w.webp"
+            alt="Woman in a mint double-breasted blazer"
+            width="500"
+            height="750"
           />
           <img
-            src="./img/homepage/homepage-gal.webp"
-            alt="Customer 2"
-            className={styles.showcaseImage}
+            className={`${styles.heroImgB} rise`}
+            src="/img/homepage/homepage-m.webp"
+            alt="Man in a charcoal three-piece suit"
+            width="500"
+            height="750"
           />
-          <img
-            src="./img/homepage/v-suit.webp"
-            alt="Customer 3"
-            className={styles.showcaseImage}
-          />
+          <Link to={`/product/${spotlight.id}`} className={`${styles.spotlight} rise`}>
+            <img src={imageSrc(spotlight)} alt="" width="563" height="845" />
+            <span>
+              <span className={styles.spotlightLabel}>Most loved</span>
+              <span className={styles.spotlightName}>{spotlight.name}</span>
+              <span className={styles.spotlightPrice}>{formatPrice(spotlight.price)}</span>
+            </span>
+          </Link>
         </div>
       </section>
 
-      <section className={styles.testimonials}>
-        <div>
-          <h2 className={styles.sectionTitle}>What Our Customers Say</h2>
-          <p className={styles.testimonial}>
-            &quot;I found the perfect suit for my wedding. Excellent quality and
-            fit!"
-          </p>
-          <p className={styles.testimonial}>
-            &quot;Suit Savvy has the best selection of modern suits. Highly
-            recommend!"
-          </p>
+      <section className={`page ${styles.categories}`} aria-label="Shop by category">
+        <Link to="/women" className={styles.category}>
+          <img src="/img/suits/openCroppedBlazer.webp" alt="" loading="lazy" width="563" height="845" />
+          <span className={styles.categoryText}>
+            <span className={styles.categoryTitle}>Women</span>
+            <span className={styles.categoryCta}>
+              Blazers and suits <ArrowIcon />
+            </span>
+          </span>
+        </Link>
+        <Link to="/men" className={styles.category}>
+          <img src="/img/suits/texturedWoolBlendSuit.webp" alt="" loading="lazy" width="563" height="845" />
+          <span className={styles.categoryText}>
+            <span className={styles.categoryTitle}>Men</span>
+            <span className={styles.categoryCta}>
+              Suits for every day <ArrowIcon />
+            </span>
+          </span>
+        </Link>
+      </section>
+
+      <section className={`page ${styles.section}`} aria-labelledby="new-heading">
+        <div className={styles.sectionHead}>
+          <h2 id="new-heading" className={styles.sectionTitle}>
+            New this season
+          </h2>
+          <Link to="/women" className="link">
+            See everything
+          </Link>
         </div>
-        <div>
-          <img src="./img/homepage/homepage-w.webp" alt="" />
+        <div className={styles.grid}>
+          {featured.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
         </div>
       </section>
 
-      <section className={styles.about}>
-        <img src="./img/homepage/homepage-m.webp" alt="" />
-        <div>
-          <h2 className={styles.sectionTitle}>About Us</h2>
-          <p className={styles.aboutDescription}>
-            At Suit Savvy, we believe in providing high-quality suits for every
-            occasion. Our collection is carefully curated to ensure style and
-            comfort.
-          </p>
-        </div>
+      <section className={`page ${styles.promises}`} aria-label="Why Suit Savvy">
+        {PROMISES.map((p, i) => (
+          <div key={p.title} className={styles.promise}>
+            <span className={styles.promiseIndex}>0{i + 1}</span>
+            <h3 className={styles.promiseTitle}>{p.title}</h3>
+            <p className={styles.promiseText}>{p.text}</p>
+          </div>
+        ))}
       </section>
-    </div>
+    </>
   );
 }

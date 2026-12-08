@@ -1,31 +1,36 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import styles from "./Header.module.css";
-import { useContext } from "react";
-import { CartContext } from "../context/CartContext";
-import "@fortawesome/fontawesome-free/css/all.min.css";
+import { useCart } from "../context/useCart";
+import { CartIcon } from "./Icons";
 
 export function Header() {
-  const { cartItems } = useContext(CartContext);
+  const { itemCount } = useCart();
+  const navClass = ({ isActive }) => (isActive ? `${styles.navLink} ${styles.active}` : styles.navLink);
 
   return (
-    <div className={styles.header}>
-      <div className={styles.logo}>
-        <Link to="/">
-          <div className={styles.logoContainer}>
-            <img
-              src="/suit-logo-no-bg.png"
-              alt="Logo"
-              className={styles.logoImage}
-            />
-          </div>
-        </Link>
-      </div>
+    <header className={styles.header}>
+      <div className={`page ${styles.inner}`}>
+        <nav className={styles.nav} aria-label="Shop">
+          <NavLink to="/women" className={navClass}>
+            Women
+          </NavLink>
+          <NavLink to="/men" className={navClass}>
+            Men
+          </NavLink>
+        </nav>
 
-      <div className={styles.cartButton} data-count={cartItems.length}>
-        <Link to="/cart">
-          <i className={`fas fa-shopping-cart ${styles.cartIcon}`}></i>
+        <Link to="/" className={styles.wordmark} aria-label="Suit Savvy home">
+          Suit <em>Savvy</em>
+        </Link>
+
+        <Link to="/cart" className={styles.cartLink} aria-label={`Cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`}>
+          <CartIcon />
+          <span className={styles.cartLabel}>Cart</span>
+          <span className={styles.count} data-empty={itemCount === 0}>
+            {itemCount}
+          </span>
         </Link>
       </div>
-    </div>
+    </header>
   );
 }

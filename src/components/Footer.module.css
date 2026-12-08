@@ -1,0 +1,40 @@
+.footer {
+  margin-top: 120px;
+  border-top: 1px solid var(--line);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 40px 0 48px;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1;
+}
+
+.wordmark em {
+  font-style: italic;
+}
+
+.note {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.links a:hover {
+  color: var(--ink);
+}

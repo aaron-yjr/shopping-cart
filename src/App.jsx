@@ -1,15 +1,17 @@
-import { Outlet } from "react-router-dom";
-import "./App.css";
+import { Outlet, ScrollRestoration } from "react-router-dom";
 import { Header } from "./components/Header";
-import { Navbar } from "./components/Navbar";
+import { Footer } from "./components/Footer";
 import { CartProvider } from "./context/CartContext";
 
 function App() {
   return (
     <CartProvider>
       <Header />
-      <Navbar />
-      <Outlet />
+      <main>
+        <Outlet />
+      </main>
+      <Footer />
+      <ScrollRestoration />
     </CartProvider>
   );
 }
