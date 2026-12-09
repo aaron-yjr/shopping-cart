@@ -224,11 +224,20 @@
 }
 
 .emptyActions {
-  display: flex;
-  flex-wrap: wrap;
+  /* Equal columns, so both buttons take the width of the longer label. */
+  width: fit-content;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   justify-content: center;
   gap: 12px;
   margin-top: 12px;
+}
+
+@media (max-width: 360px) {
+  .emptyActions {
+    grid-auto-flow: row;
+  }
 }
 
 .doneIcon {
